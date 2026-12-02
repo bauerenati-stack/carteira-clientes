@@ -12,6 +12,7 @@ export interface ClienteFinanceiro {
 export interface RecebimentoEquipe {
   id: string; grupo?: string; cota?: number; num_contrato: number | null; numero_parcela: number;
   regularizacao_informada?: boolean;
+  referencia_relatorio?: string | null;
   status: string; valor_comissao: number; mes_recebimento: string | null; data_recebimento?: string | null;
 }
 export interface RepasseConfirmado {
@@ -66,12 +67,19 @@ export function brutoMatricula(credito: number, numero: number, modalidade: stri
 }
 export function gerarFluxoEquipe(contratos: ContratoFinanceiro[], clientes: ClienteFinanceiro[], historico: RecebimentoEquipe[], repasses: RepasseConfirmado[] = [], feriadosLocais: string[] = []) {
   const rows: FluxoEquipe[]=[];
+  const mesesFechados = new Set(historico.filter(x => x.status === "recebida" && x.referencia_relatorio === "2026-11").map(x => x.mes_recebimento));
   for(const c of contratos) {
     const core=clientes.find(x=>Number(x.grupo)===Number(c.grupo) && x.cota===c.cota);
     const tipos=[...new Set(clientes.filter(x=>Number(x.grupo)===Number(c.grupo)).map(x=>x.tipo_produto))];
     const modalidade=c.tipo_produto || core?.tipo_produto || (tipos.length===1 ? tipos[0] : null);
+    const ultimaOficialDezembro = Math.max(0, ...historico.filter(x => x.status === "recebida" &&
+      x.referencia_relatorio === "2026-11" && x.mes_recebimento === "2026-12" &&
+      Number(x.grupo) === Number(c.grupo) && x.cota === c.cota).map(x => x.numero_parcela));
     for(let numero=1;numero<=15;numero++) {
-      const competencia=adicionarMes(c.competencia_inicial_comissao || c.data_venda.slice(0,7),numero-1),mesPlanejado=adicionarMes(competencia,1);
+      const competencia = ultimaOficialDezembro && numero > ultimaOficialDezembro
+        ? adicionarMes("2026-11", numero - ultimaOficialDezembro)
+        : adicionarMes(c.competencia_inicial_comissao || c.data_venda.slice(0,7), numero-1);
+      const mesPlanejado = adicionarMes(competencia, 1);
       const pagamento=core?.pagamentos_mensais?.[competencia];
       const recebido=historico.find(x=>(["recebida","confirmada"].includes(x.status) || (x.status==="prevista" && x.regularizacao_informada===true)) && x.numero_parcela===numero &&
         ((core?.num_contrato && x.num_contrato===core.num_contrato) || (Number(x.grupo)===Number(c.grupo) && x.cota===c.cota)));
@@ -87,7 +95,7 @@ export function gerarFluxoEquipe(contratos: ContratoFinanceiro[], clientes: Clie
       const saidaIncerta=desligado && !aposSaida && (!c.desligamento_mes_informado || mes===c.desligamento_mes_informado);
       if(aposSaida) repasse=0;
       const regraRepasse=aposSaida ? "Sem repasse: consultor desligado; cliente sob cuidados de Bauer" : saidaIncerta ? "Conferir data de desligamento antes do repasse" : "Prévia: 1,5% em 13 parcelas";
-      const foraRelatorio=!recebido && historico.some(x=>x.status==="confirmada" && x.mes_recebimento===mes);
+      const foraRelatorio=!recebido && (mesesFechados.has(mes) || historico.some(x=>x.status==="confirmada" && x.mes_recebimento===mes));
       const naoRemunerada=bruto===0 && repasse===0;
       const status=recebido?.status==="recebida" ? "Recebida na matrícula" : recebido?.status==="confirmada" ? "Confirmada a receber" : naoRemunerada ? "Sem comissão" : bloqueio || (foraRelatorio ? "Ausente no relatório oficial" : bruto===null ? "Modalidade a confirmar" : "Prevista");
       const previsao=recebido?.status!=="recebida" && !bloqueio && !foraRelatorio && !naoRemunerada && bruto!==null ? `${mes}-05` : null;
