@@ -165,7 +165,14 @@
           "observacao": "Calendário-base pela venda; pagamento do cliente e recebimento do consultor sujeitos à confirmação."
         }
       ],
-      "data_venda_relatorio_oficial": "2026-10-14"
+      "data_venda_relatorio_oficial": "2026-10-14",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012210_933",
@@ -501,7 +508,14 @@
       ],
       "competencia_inicial_comissao": "2026-11",
       "primeiro_recebimento_comissao_previsto": "2026-12-05",
-      "observacao_comissao": "Venda após 15/10/2026: primeira comissão com competência novembro/2026 e recebimento previsto em 05/12/2026, conforme orientação do consultor. Não compõe a previsão de novembro."
+      "observacao_comissao": "Venda após 15/10/2026: primeira comissão com competência novembro/2026 e recebimento previsto em 05/12/2026, conforme orientação do consultor. Não compõe a previsão de novembro.",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012210_1692",
@@ -1352,7 +1366,7 @@
       "cliente": "DAVID DE JESUS ANCAY",
       "data_venda": "2026-10-31",
       "matricula_informada": "13135",
-      "tipo_produto": null,
+      "tipo_produto": "Imóvel",
       "numero_contrato": null,
       "comissao_consultor": null,
       "repasse_supervisao": null,
@@ -1509,7 +1523,14 @@
       ],
       "competencia_inicial_comissao": "2026-11",
       "primeiro_recebimento_comissao_previsto": "2026-12-05",
-      "observacao_comissao": "Venda após 15/10/2026: primeira comissão com competência novembro/2026 e recebimento previsto em 05/12/2026, conforme orientação do consultor. Não compõe a previsão de novembro."
+      "observacao_comissao": "Venda após 15/10/2026: primeira comissão com competência novembro/2026 e recebimento previsto em 05/12/2026, conforme orientação do consultor. Não compõe a previsão de novembro.",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012210_4432",
@@ -3408,7 +3429,14 @@
       "responsavel_pos_venda": "Ricardo e Natália Bauer",
       "regra_pos_desligamento": "Recebimento integral de Bauer; sem repasse ao ex-consultor após desligamento",
       "regra_desligamento_confirmada_em": "2026-11-03",
-      "data_venda_relatorio_oficial": "2026-08-16"
+      "data_venda_relatorio_oficial": "2026-08-16",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012199_7483",
@@ -3581,7 +3609,14 @@
           "observacao": "Calendário-base pela venda; pagamento do cliente e recebimento do consultor sujeitos à confirmação."
         }
       ],
-      "data_venda_relatorio_oficial": "2026-08-31"
+      "data_venda_relatorio_oficial": "2026-08-31",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012199_9575",
@@ -4425,7 +4460,14 @@
           "observacao": "Repasse estimado. Confirmação depende da entrada da comissão e do repasse efetivo."
         }
       ],
-      "equipe": "BAUERS"
+      "equipe": "BAUERS",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012186_9413",
@@ -4929,7 +4971,14 @@
           "observacao": "Repasse estimado. Confirmação depende da entrada da comissão e do repasse efetivo."
         }
       ],
-      "equipe": "BAUERS"
+      "equipe": "BAUERS",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012216_3115",
@@ -5097,7 +5146,14 @@
           "observacao": "Repasse estimado. Confirmação depende da entrada da comissão e do repasse efetivo."
         }
       ],
-      "equipe": "BAUERS"
+      "equipe": "BAUERS",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012216_3116",
@@ -5265,7 +5321,14 @@
           "observacao": "Repasse estimado. Confirmação depende da entrada da comissão e do repasse efetivo."
         }
       ],
-      "equipe": "BAUERS"
+      "equipe": "BAUERS",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012191_3921",
@@ -5433,7 +5496,14 @@
           "observacao": "Repasse estimado. Confirmação depende da entrada da comissão e do repasse efetivo."
         }
       ],
-      "equipe": "BAUERS"
+      "equipe": "BAUERS",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012218_1783",
@@ -5601,7 +5671,14 @@
           "observacao": "Repasse estimado. Confirmação depende da entrada da comissão e do repasse efetivo."
         }
       ],
-      "equipe": "BAUERS"
+      "equipe": "BAUERS",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012154_624",
@@ -5769,7 +5846,14 @@
           "observacao": "Repasse estimado. Confirmação depende da entrada da comissão e do repasse efetivo."
         }
       ],
-      "equipe": "BAUERS"
+      "equipe": "BAUERS",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     },
     {
       "id": "equipe_012219_2934",
@@ -5937,7 +6021,14 @@
           "observacao": "Repasse estimado. Confirmação depende da entrada da comissão e do repasse efetivo."
         }
       ],
-      "equipe": "BAUERS"
+      "equipe": "BAUERS",
+      "pagamentos_mensais": {
+        "2026-12": {
+          "status": "paga",
+          "informado_em": "2026-12-14",
+          "comissao_recebimento_previsto": "2027-01"
+        }
+      }
     }
   ],
   "lancamentos": [],
